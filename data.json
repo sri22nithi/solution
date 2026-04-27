@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Data Scientist",
+    "domain": "data, analytics",
+    "skills": ["Python", "Machine Learning", "Statistics"],
+    "courses": ["Python Basics", "ML Course", "Statistics"],
+    "timeline": "6-12 months"
+  },
+  {
+    "name": "Web Developer",
+    "domain": "web, design",
+    "skills": ["HTML", "CSS", "JavaScript"],
+    "courses": ["Frontend Development", "React"],
+    "timeline": "4-8 months"
+  },
+  {
+    "name": "UI/UX Designer",
+    "domain": "design, creativity",
+    "skills": ["Figma", "Design Principles"],
+    "courses": ["UI Design", "UX Research"],
+    "timeline": "3-6 months"
+  }
+]

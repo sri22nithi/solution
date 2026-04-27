@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Roadmap AI</title>
+</head>
+<body>
+
+<h2>Career Roadmap Generator</h2>
+
+<input type="text" id="skills" placeholder="Skills (comma separated)">
+<br><br>
+
+<input type="text" id="interests" placeholder="Interests">
+<br><br>
+
+<input type="text" id="goals" placeholder="Goals">
+<br><br>
+
+<button onclick="generate()">Generate Roadmap</button>
+
+<h3>Result:</h3>
+<pre id="result"></pre>
+
+<script>
+function generate() {
+    let skills = document.getElementById("skills").value.split(",");
+    let interests = document.getElementById("interests").value.split(",");
+    let goals = document.getElementById("goals").value;
+
+    fetch("http://127.0.0.1:5000/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            skills: skills,
+            interests: interests,
+            goals: goals
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+            "Career: " + data.career + "\n\n" +
+            "Skills to Learn: " + data.skills_to_learn + "\n\n" +
+            "Courses: " + data.courses + "\n\n" +
+            "Timeline: " + data.timeline;
+    });
+}
+</script>
+
+</body>
+</html>
